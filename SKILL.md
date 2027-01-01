@@ -1,6 +1,6 @@
 ---
 name: repo-steward
-description: Keep software repositories lean, coherent, and current while coding, refactoring, reviewing, or cleaning up. Use for repository hygiene audits, code-structure cleanup, oversized-file or god-module investigation, documentation organization and drift prevention, AI-output cleanup, legacy repository rehabilitation, and pre-commit or pre-PR quality gates. Prefer deleting, consolidating, or reusing over adding files, abstractions, dependencies, comments, reports, or documentation.
+description: Keep software repositories lean, coherent, and current while coding, refactoring, reviewing, or cleaning up. Use for repository hygiene audits, code-structure cleanup, oversized-file, crate/module-splitting, or god-module investigation, documentation organization and drift prevention, AI-output cleanup, legacy repository rehabilitation, and pre-commit or pre-PR quality gates. Prefer deleting, consolidating, or reusing over adding files, abstractions, dependencies, comments, reports, or documentation.
 ---
 
 # Repo Steward
@@ -19,7 +19,7 @@ The default objective is not “more structure”. It is the smallest coherent r
 6. One durable fact should have one canonical owner. Other docs may link or summarize briefly.
 7. Explain why, not what. Avoid comments and prose that merely restate code.
 8. Do not create abstraction without pressure: repeated behavior, multiple implementations, a stable boundary, or demonstrated complexity.
-9. Do not split a cohesive file solely to satisfy a line-count threshold.
+9. Do not split a cohesive file, module, or crate solely to satisfy a size threshold.
 10. Never delete uncertain files, generated artifacts with unclear provenance, migrations, fixtures, lockfiles, or user data without confirming their role.
 
 ## Route to focused guidance
@@ -27,7 +27,7 @@ The default objective is not “more structure”. It is the smallest coherent r
 Load only the references needed for the task:
 
 - Repository clutter, ignored files, secrets, generated outputs, accidental binaries, root-directory mess: `references/repository-hygiene.md`
-- Oversized files, god modules, duplication, deep nesting, confusing boundaries, premature abstraction: `references/code-structure.md`
+- Oversized files, crates, or modules, god modules, duplication, deep nesting, confusing boundaries, premature abstraction: `references/code-structure.md`
 - README/docs/ADR/AGENTS organization, stale commands, duplicated facts, architecture drift, plan lifecycle: `references/docs-maintenance.md`
 - Verbose AI comments, redundant prose, unnecessary reports, noisy final responses: `references/output-hygiene.md`
 - Commit or PR readiness, diff focus, docs impact, validation commands: `references/change-gate.md`

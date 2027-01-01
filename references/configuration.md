@@ -12,6 +12,10 @@ large_file_bytes = 1048576
 root_file_warn = 20
 warn_lines = 600
 high_lines = 1000
+module_warn_lines = 3000
+module_high_lines = 6000
+module_warn_files = 15
+module_high_files = 30
 ignore_paths = ["vendor/**"]
 ```
 

@@ -62,6 +62,41 @@ class RepoStewardTests(unittest.TestCase):
             self.assertEqual(result["findings"][0]["path"], "big.py")
             self.assertEqual(result["findings"][0]["severity"], "review")
 
+    def test_file_metrics_crate_threshold(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            init_repo(root)
+            crate_src = root / "crates" / "core" / "src"
+            (crate_src / "auth").mkdir(parents=True)
+            (crate_src / "billing").mkdir(parents=True)
+            (root / "crates" / "core" / "Cargo.toml").write_text('[package]\nname = "core"\n', encoding="utf-8")
+            (crate_src / "auth" / "mod.rs").write_text("fn a() {}\n" * 15, encoding="utf-8")
+            (crate_src / "billing" / "mod.rs").write_text("fn b() {}\n" * 15, encoding="utf-8")
+            commit_all(root, "crate")
+            result = file_metrics.scan(root, module_warn_lines=25, module_high_lines=50, module_warn_files=10)
+            crate_findings = [f for f in result["module_findings"] if f["kind"] == "crate"]
+            self.assertEqual(len(crate_findings), 1)
+            self.assertEqual(crate_findings[0]["path"], "crates/core")
+            self.assertEqual(crate_findings[0]["files"], 2)
+            self.assertEqual(crate_findings[0]["nonblank_lines"], 30)
+            self.assertEqual(crate_findings[0]["severity"], "review")
+
+    def test_file_metrics_module_file_count_threshold(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            init_repo(root)
+            mod_dir = root / "src" / "mega"
+            mod_dir.mkdir(parents=True)
+            for i in range(4):
+                (mod_dir / f"part_{i}.py").write_text("x = 1\n", encoding="utf-8")
+            commit_all(root, "mega module")
+            result = file_metrics.scan(root, module_warn_lines=100, module_warn_files=3, module_high_files=4)
+            mod_findings = [f for f in result["module_findings"] if f["kind"] == "module"]
+            self.assertEqual(len(mod_findings), 1)
+            self.assertEqual(mod_findings[0]["path"], "src/mega")
+            self.assertEqual(mod_findings[0]["files"], 4)
+            self.assertEqual(mod_findings[0]["severity"], "high")
+
     def test_docs_inventory_finds_broken_local_link(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
